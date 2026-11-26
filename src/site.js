@@ -22,6 +22,13 @@ export const company = {
 // Trustpilot: fill in the real score, review count and profile URL, then the placeholders disappear.
 export const trustpilot = { score: null, reviews: null, url: null };
 
+// Placeholder review cards. Replace text, name and date with real Trustpilot reviews.
+export const reviewItems = [1, 2, 3].map(() => ({
+  text: '[Trustpilot review to be supplied]',
+  name: '[Customer name]',
+  date: '[Date]',
+}));
+
 export const nav = [
   {
     label: 'Finance',

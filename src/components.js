@@ -1,4 +1,21 @@
-import { APPLY_URL, CTA_LABEL, company, trustpilot } from './site.js';
+import { APPLY_URL, CTA_LABEL, company, trustpilot, reviewItems } from './site.js';
+
+// Line icons for the USP cards (24px, drawn with currentColor).
+const svg = (d) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+export const ICONS = {
+  bolt: svg('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),
+  check: svg('<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'),
+  car: svg('<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r=".6"/><circle cx="16.5" cy="13.5" r=".6"/>'),
+  bank: svg('<path d="M3 9 12 4l9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>'),
+  bulb: svg('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'),
+  handshake: svg('<path d="m3 11 4-4 4 2 3-2 5 4"/><path d="m3 11 6 6a2 2 0 0 0 3 0l.5-.5M21 11l-5.5 5.5a2 2 0 0 1-3 0"/>'),
+  lock: svg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+  support: svg('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/>'),
+  id: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.4 1.8-2 3-2s2.4.6 3 2M15 10h3M15 13h3"/>'),
+  wallet: svg('<path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/><circle cx="16" cy="13.5" r="1.2"/>'),
+  home: svg('<path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/>'),
+  card: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>'),
+};
 
 // Star rating line. Shows a placeholder until real Trustpilot figures are in src/site.js.
 export const ratingLine = (cls = '') => {
@@ -19,17 +36,22 @@ export const intro = () => `
   </div>
 </section>`;
 
-// Reviews block. Swap the placeholder for the real Trustpilot widget when it exists.
+// Reviews block: rating line plus review cards. Real reviews go in reviewItems (src/site.js).
 export const reviews = () => `
 <section class="section-space reviews">
-  <div class="page-shell narrow center">
-    <h2 class="type-h2">What drivers say.</h2>
-    ${ratingLine('rating--lg')}
-    <p class="type-lead">${
-      trustpilot.url
-        ? 'Read verified customer feedback on Trustpilot.'
-        : '[Trustpilot review widget to be connected here. Until then, link to the Creditplus Trustpilot profile.]'
-    }</p>
+  <div class="page-shell">
+    <div class="center">
+      <h2 class="type-h2">What drivers say.</h2>
+      ${ratingLine('rating--lg')}
+    </div>
+    <ul class="review-cards">
+      ${reviewItems
+        .map(
+          (r) => `<li class="review-card"><div class="tp-stars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><p class="review-text">${r.text}</p><p class="review-meta"><strong>${r.name}</strong> <span>${r.date}</span></p></li>`,
+        )
+        .join('')}
+    </ul>
+    ${trustpilot.url ? textLink(trustpilot.url, 'Read more reviews on Trustpilot') : ''}
   </div>
 </section>`;
 
@@ -129,7 +151,7 @@ export const cards = (items, cols = 4) => `
 <div class="cards cols-${cols}">
   ${items
     .map(
-      (c) => `<div class="card"><span class="ico" aria-hidden="true">${c.icon}</span><h3 class="type-h3">${c.title}</h3><p>${c.copy}</p></div>`,
+      (c) => `<div class="card"><span class="ico" aria-hidden="true">${ICONS[c.icon] || ''}</span><div class="card-body"><h3 class="type-h3">${c.title}</h3><p>${c.copy}</p></div></div>`,
     )
     .join('')}
 </div>`;

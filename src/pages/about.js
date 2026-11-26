@@ -1,4 +1,4 @@
-import { pageHero, heading, cards, ctaBand, ctaStrip, applyButton, photo } from '../components.js';
+import { pageHero, heading, cards, ctaBand, ctaStrip, applyButton, photo, textLink } from '../components.js';
 import { company } from '../site.js';
 
 export const about = () => `
@@ -34,14 +34,14 @@ ${pageHero({
     ${heading({ title: 'How we like to work.', center: true })}
     ${cards(
       [
-        { icon: '&#128161;', title: 'Clear and simple', copy: 'Plain English, no jargon, and no surprises.' },
-        { icon: '&#129309;', title: 'Fair to everyone', copy: 'Whatever your credit history, you deserve a straight answer.' },
-        { icon: '&#128274;', title: 'Open about how we are paid', copy: 'We tell you about commission before you commit.' },
-        { icon: '&#127942;', title: 'Here to help', copy: 'Support from real people when you need it.' },
+        { icon: 'bulb', title: 'Clear and simple', copy: 'Plain English, no jargon, and no surprises.' },
+        { icon: 'handshake', title: 'Fair to everyone', copy: 'Whatever your credit history, you deserve a straight answer.' },
+        { icon: 'lock', title: 'Open about how we are paid', copy: 'We tell you about commission before you commit.' },
+        { icon: 'support', title: 'Here to help', copy: 'Support from real people when you need it.' },
       ],
       4,
     )}
-    <p class="center-text"><a href="/commission-disclosure/">How we&rsquo;re paid</a></p>
+    <div class="center card-link">${textLink('/commission-disclosure/', 'How we&rsquo;re paid')}</div>
   </div>
 </section>
 ${ctaBand()}

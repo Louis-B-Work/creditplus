@@ -81,10 +81,10 @@ ${ctaStrip()}
     ${heading({ title: 'What you&rsquo;ll need.', center: true })}
     ${cards(
       [
-        { icon: '&#127380;', title: 'To be 18 or over', copy: 'And a UK resident.' },
-        { icon: '&#128188;', title: 'Proof of income', copy: 'So the lender can check affordability.' },
-        { icon: '&#127968;', title: 'Address history', copy: 'Usually the last three years.' },
-        { icon: '&#128179;', title: 'Bank details', copy: 'For setting up your monthly Direct Debit.' },
+        { icon: 'id', title: 'To be 18 or over', copy: 'And a UK resident.' },
+        { icon: 'wallet', title: 'Proof of income', copy: 'So the lender can check affordability.' },
+        { icon: 'home', title: 'Address history', copy: 'Usually the last three years.' },
+        { icon: 'card', title: 'Bank details', copy: 'For setting up your monthly Direct Debit.' },
       ],
       4,
     )}

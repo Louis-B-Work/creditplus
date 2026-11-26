@@ -113,10 +113,10 @@ ${ctaStrip()}
     ${heading({ title: 'Finance without the faff.', center: true })}
     <!-- compliance: confirm each claim below -->
     ${cards([
-      { icon: '&#9889;', title: 'Fast and simple', copy: 'Apply online in minutes, from wherever suits you.' },
-      { icon: '&#128588;', title: 'No obligation', copy: 'Checking your options is free and commitment-free.' },
-      { icon: '&#128663;', title: 'Any UK dealer', copy: 'You&rsquo;re free to choose the car and the dealer.' },
-      { icon: '&#127974;', title: 'A panel of lenders', copy: 'We introduce you to lenders who may be able to help.' },
+      { icon: 'bolt', title: 'Fast and simple', copy: 'Apply online in minutes, from wherever suits you.' },
+      { icon: 'check', title: 'No obligation', copy: 'Checking your options is free and commitment-free.' },
+      { icon: 'car', title: 'Any UK dealer', copy: 'You&rsquo;re free to choose the car and the dealer.' },
+      { icon: 'bank', title: 'A panel of lenders', copy: 'We introduce you to lenders who may be able to help.' },
     ])}
   </div>
 </section>
