@@ -602,3 +602,9 @@ h1,h2,h3,h4,.type-h1,.type-h2,.type-h3,.strip-text{font-weight:600}
   .review-card{flex:0 0 85%;max-width:360px;scroll-snap-align:center}
 }
 .reviews .rating{display:flex;justify-content:center;text-align:center;flex-wrap:wrap}
+
+/* v4.9 narrower ways-to-pay cards */
+@media (min-width:961px){
+  #ways-to-pay .page-shell{max-width:1120px}
+  #ways-to-pay .product-photo{height:clamp(120px,19svh,210px)}
+}
