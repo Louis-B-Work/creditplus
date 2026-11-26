@@ -73,7 +73,7 @@ ${pageHero({
           <p class="result-figure" id="r-monthly">&pound;0</p>
           <p class="result-apr">at <strong id="r-apr">10.9</strong>% APR</p>
           ${applyButton('btn--lg btn--block', 'result')}
-          <h3 class="breakdown-title">Breakdown</h3>
+          <h2 class="breakdown-title">Breakdown</h2>
           <dl class="result-list">
             <div><dt>Vehicle price</dt><dd id="r-price">&pound;0</dd></div>
             <div><dt>Deposit</dt><dd id="r-deposit">&pound;0</dd></div>

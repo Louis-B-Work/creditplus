@@ -531,3 +531,8 @@ body.has-bleed:not(.hero-past) .btn.btn--pill-mobile{display:none}
 
 /* v4.4 titles are semi-bold */
 h1,h2,h3,h4,.type-h1,.type-h2,.type-h3,.strip-text{font-weight:600}
+
+/* v4.5 audit fixes */
+.btn{white-space:nowrap}
+@media (max-width:960px){.calc-mini .btn{flex:none;padding:.55em 1em}}
+@media (max-width:359px){.header-right{gap:4px}.btn.btn--pill-mobile{padding:.5em .8em;font-size:.82rem;gap:.35em}.wordmark{font-size:1.6rem}.menu-toggle .menu-label{display:none}}
