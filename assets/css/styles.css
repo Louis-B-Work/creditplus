@@ -552,3 +552,24 @@ h1,h2,h3,h4,.type-h1,.type-h2,.type-h3,.strip-text{font-weight:600}
 .help-panel p{margin:.4rem 0}
 .help-line{color:var(--navy)}
 @media (max-width:960px){.faq-layout{grid-template-columns:1fr}.help-panel{position:static}}
+
+/* v4.7 desktop: ways-to-pay fits in one viewport */
+@media (min-width:961px){
+  #ways-to-pay{padding-block:clamp(2rem,5svh,3.2rem)}
+  #ways-to-pay .section-heading{margin-bottom:1.3rem}
+  #ways-to-pay .product-photo{aspect-ratio:auto;height:clamp(150px,24svh,240px)}
+  #ways-to-pay .product-body{padding:1.2rem 1.5rem 1.4rem}
+  #ways-to-pay .product-body p{margin:.2rem 0}
+  #ways-to-pay .checks{margin:.5rem 0 1rem}
+  #ways-to-pay .note-line{margin-top:1.1rem}
+}
+@media (min-width:961px){
+  #ways-to-pay{padding-block:clamp(1.4rem,3.5svh,2.4rem)}
+  #ways-to-pay .section-heading{margin-bottom:.9rem}
+  #ways-to-pay .section-heading .type-h2{font-size:clamp(1.7rem,3svh + .8rem,2.4rem)}
+  #ways-to-pay .product-photo{height:clamp(110px,17svh,190px)}
+  #ways-to-pay .product-body{padding:1rem 1.4rem 1.2rem}
+  #ways-to-pay .checks{margin:.35rem 0 .8rem}
+  #ways-to-pay .checks li{padding-block:.1em}
+  #ways-to-pay .note-line{margin-top:.8rem}
+}
