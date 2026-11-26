@@ -1,4 +1,47 @@
-import { APPLY_URL, CTA_LABEL } from './site.js';
+import { APPLY_URL, CTA_LABEL, company, trustpilot } from './site.js';
+
+// Star rating line. Shows a placeholder until real Trustpilot figures are in src/site.js.
+export const ratingLine = (cls = '') => {
+  const { score, reviews, url } = trustpilot;
+  const text = score && reviews ? `${score}/5 &middot; ${reviews} Trustpilot reviews` : '[Trustpilot rating to be supplied]';
+  const inner = `<span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rating-text">${text}</span>`;
+  return url
+    ? `<a class="rating ${cls}" href="${url}" rel="noopener" target="_blank">${inner}</a>`
+    : `<p class="rating ${cls}">${inner}</p>`;
+};
+
+// Intro blurb: who Creditplus is, with a link to the About page.
+export const intro = () => `
+<section class="section-space intro">
+  <div class="page-shell narrow center">
+    <p class="intro-text">Creditplus helps drivers find car finance that fits. We&rsquo;re a broker, not a lender, so one enquiry puts you in front of a panel of lenders, whatever your credit history. Simple, fair and free of jargon.</p>
+    ${textLink('/about-us/', 'More about us')}
+  </div>
+</section>`;
+
+// Reviews block. Swap the placeholder for the real Trustpilot widget when it exists.
+export const reviews = () => `
+<section class="section-space reviews">
+  <div class="page-shell narrow center">
+    <h2 class="type-h2">What drivers say.</h2>
+    ${ratingLine('rating--lg')}
+    <p class="type-lead">${
+      trustpilot.url
+        ? 'Read verified customer feedback on Trustpilot.'
+        : '[Trustpilot review widget to be connected here. Until then, link to the Creditplus Trustpilot profile.]'
+    }</p>
+  </div>
+</section>`;
+
+// "Still got questions?" panel shown beside the FAQ.
+export const helpPanel = () => `
+<aside class="card help-panel">
+  <h3 class="type-h3">Still got questions?</h3>
+  <p>Speak to our team. We&rsquo;re happy to help.</p>
+  <p class="help-line"><strong>${company.phone}</strong></p>
+  <p class="help-line">${company.hours}</p>
+  ${textLink('/contact-us/', 'Contact us')}
+</aside>`;
 
 export const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

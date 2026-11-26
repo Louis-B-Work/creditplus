@@ -1,4 +1,4 @@
-import { pageHero, heading, steps, cards, faq, faqJsonLd, ctaBand, ctaStrip, applyButton, textLink, photo } from '../components.js';
+import { pageHero, heading, steps, cards, faq, faqJsonLd, ctaBand, ctaStrip, applyButton, textLink, photo, ratingLine, intro, reviews, helpPanel } from '../components.js';
 
 export const homeFaqs = [
   {
@@ -15,7 +15,7 @@ export const homeFaqs = [
   },
   {
     q: 'Can I get car finance with bad credit?',
-    a: 'Our panel includes lenders who consider a range of credit histories, so it can be worth checking. No one can guarantee approval, as all finance is subject to status, income and affordability checks.',
+    a: 'Our panel includes lenders who consider a range of credit histories, so it can be worth checking. <a href="/car-finance/#bad-credit">Read about bad credit car finance</a>. No one can guarantee approval, as all finance is subject to status, income and affordability checks.',
   },
   {
     q: 'Can I choose any car from any dealer?',
@@ -36,10 +36,12 @@ ${pageHero({
   alt: 'A grey estate car parked beside a winding road in a mountain valley',
   secondary: { href: '/car-finance-calculator/', label: 'Calculate payments' },
   wide: true,
-  note: '<p class="hero-note"><span class="tick" aria-hidden="true">&#10003;</span> Checking your options is free and carries no obligation <!-- compliance: confirm --></p><p class="fineprint">Creditplus is a broker, not a lender. Finance is subject to status. [Representative example to be supplied]</p>',
+  note: ratingLine('rating--hero') + '<p class="hero-note"><span class="tick" aria-hidden="true">&#10003;</span> Checking your options is free and carries no obligation <!-- compliance: confirm --></p><p class="fineprint">Creditplus is a broker, not a lender. Finance is subject to status. [Representative example to be supplied]</p>',
 })}
 
-<section class="section-space" id="ways-to-pay">
+${intro()}
+
+<section class="section-space bg-mist" id="ways-to-pay">
   <div class="page-shell">
     ${heading({
       
@@ -119,10 +121,15 @@ ${ctaStrip()}
   </div>
 </section>
 
-<section class="section-space">
-  <div class="page-shell narrow">
+${reviews()}
+
+<section class="section-space bg-mist">
+  <div class="page-shell">
     ${heading({ title: 'The questions we get asked most.', center: true })}
-    ${faq(homeFaqs)}
+    <div class="faq-layout">
+      <div>${faq(homeFaqs)}</div>
+      ${helpPanel()}
+    </div>
   </div>
 </section>
 ${faqJsonLd(homeFaqs)}

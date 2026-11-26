@@ -536,3 +536,19 @@ h1,h2,h3,h4,.type-h1,.type-h2,.type-h3,.strip-text{font-weight:600}
 .btn{white-space:nowrap}
 @media (max-width:960px){.calc-mini .btn{flex:none;padding:.55em 1em}}
 @media (max-width:359px){.header-right{gap:4px}.btn.btn--pill-mobile{padding:.5em .8em;font-size:.82rem;gap:.35em}.wordmark{font-size:1.6rem}.menu-toggle .menu-label{display:none}}
+
+/* v4.6 rating line, intro, reviews, help panel */
+.rating{display:inline-flex;align-items:center;gap:.6em;margin:0;font-weight:600;font-size:.98rem;color:var(--navy);text-decoration:none}
+.rating .stars{color:#f5a623;letter-spacing:.12em;font-size:1.15em;line-height:1}
+.rating--hero{color:#fff;margin:0 0 .9rem;text-shadow:0 1px 10px rgba(10,20,40,.6)}
+.hero--left .rating--hero{max-width:none}
+.rating--lg{font-size:1.15rem;margin:.4rem 0 1rem}
+.intro-text{font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.5;color:var(--navy);margin:0 auto 1.2rem;max-width:42em}
+.reviews{border-top:1px solid var(--line)}
+.reviews .type-lead{margin-inline:auto;max-width:40em}
+.faq-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(1.5rem,4vw,3.5rem);align-items:start;margin-top:2rem}
+.faq-layout .faq{border-top:0}
+.help-panel{position:sticky;top:96px}
+.help-panel p{margin:.4rem 0}
+.help-line{color:var(--navy)}
+@media (max-width:960px){.faq-layout{grid-template-columns:1fr}.help-panel{position:static}}

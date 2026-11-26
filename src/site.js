@@ -14,9 +14,13 @@ export const company = {
   email: '[email address to be supplied]',
   phone: '[phone number to be supplied]',
   address: '[postal address to be supplied]',
+  hours: '[opening hours to be supplied]',
   regulatory:
     '[Regulatory statement: FCA firm name and number, company number, registered address, ICO number and commission disclosure, to be supplied by compliance]',
 };
+
+// Trustpilot: fill in the real score, review count and profile URL, then the placeholders disappear.
+export const trustpilot = { score: null, reviews: null, url: null };
 
 export const nav = [
   {
