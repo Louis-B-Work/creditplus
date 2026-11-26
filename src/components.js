@@ -99,14 +99,8 @@ export const pageHero = ({ title, copy, slot, alt, secondary, note = '', cta = t
 </section>`;
 };
 
-// Slim full-width prompt used between sections.
-export const ctaStrip = (text = 'Ready to see what&rsquo;s available?') => `
-<section class="cta-strip">
-  <div class="page-shell strip-inner">
-    <p class="strip-text">${text}</p>
-    ${applyButton('btn--lg', 'strip')}
-  </div>
-</section>`;
+// Mid-page banner removed by request; kept as a no-op so page files need no changes.
+export const ctaStrip = () => '';
 
 // Closing photo band, last thing before the footer on every page.
 export const ctaBand = ({
