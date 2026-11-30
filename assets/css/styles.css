@@ -726,3 +726,9 @@ h1,h2,h3,h4,.type-h1,.type-h2,.type-h3,.strip-text{font-weight:600}
   .site-header .btn--pill-mobile{font-size:.82rem;padding:.5em .8em}
   .site-header .wordmark{font-size:1.5rem}
 }
+
+/* v5.3 phone hero: content sits on the navy at the top, clear of the navbar; the car stays at the bottom */
+@media (max-width:960px) and (orientation:portrait){
+  .hero--left{align-items:start;min-height:100vh;min-height:100svh}
+  .hero--left .hero-inner{transform:none;margin-bottom:0;justify-content:flex-start;padding-top:calc(64px + 2rem);padding-bottom:calc(0.29 * 0.6667 * min(265vw,1900px) + 28px)}
+}
