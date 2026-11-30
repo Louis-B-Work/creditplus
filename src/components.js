@@ -5,7 +5,7 @@ const svg = (d) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" 
 export const ICONS = {
   bolt: svg('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),
   check: svg('<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'),
-  car: svg('<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r=".6"/><circle cx="16.5" cy="13.5" r=".6"/>'),
+  car: svg('<path d="M5 17H4a1.5 1.5 0 0 1-1.5-1.5v-2.7a2 2 0 0 1 1.5-1.9l2.2-.5 1.7-3A2 2 0 0 1 9.6 6.4h4.8a2 2 0 0 1 1.7 1l1.7 3 2.2.5a2 2 0 0 1 1.5 1.9v2.7A1.5 1.5 0 0 1 20 17h-1"/><path d="M10 17h4M6.8 10.4h10.4"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/>'),
   bank: svg('<path d="M3 9 12 4l9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>'),
   bulb: svg('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'),
   handshake: svg('<path d="m3 11 4-4 4 2 3-2 5 4"/><path d="m3 11 6 6a2 2 0 0 0 3 0l.5-.5M21 11l-5.5 5.5a2 2 0 0 1-3 0"/>'),
@@ -130,7 +130,7 @@ export const ctaBand = ({
   copy = 'Get a no-obligation quote in minutes.',
 } = {}) => `
 <section class="cta-band">
-  <div class="band-bg">${photo('pcp', 'A red electric car parked on a driveway among autumn trees', { sizes: '100vw' })}</div>
+  <div class="band-bg">${photo('home-hero', 'A grey estate car parked beside a winding road in a mountain valley', { sizes: '100vw' })}</div>
   <div class="page-shell cta-inner">
     <h2 class="type-h2">${title}</h2>
     <p class="type-lead">${copy}</p>

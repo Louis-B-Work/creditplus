@@ -608,3 +608,53 @@ h1,h2,h3,h4,.type-h1,.type-h2,.type-h3,.strip-text{font-weight:600}
   #ways-to-pay .page-shell{max-width:1120px}
   #ways-to-pay .product-photo{height:clamp(120px,19svh,210px)}
 }
+
+/* v5.0 visual polish */
+/* header: switch to solid quickly so the logo and links never sit half-faded over the hero */
+.has-bleed .site-header{transition:background .12s ease,border-color .12s ease}
+.has-bleed .wordmark{transition:none}
+
+/* footer: divider and legal block use the full container width; only the text is capped */
+.legal{max-width:none;font-size:.9rem}
+.legal p{max-width:90ch}
+.site-footer{color:#d6deea}
+
+/* focus ring that is visible on dark sections */
+.hero--bleed :focus-visible,.bg-dark :focus-visible,.cta-band :focus-visible,.site-footer :focus-visible,.hdr-clear .site-header :focus-visible{outline-color:#fff}
+
+/* intro: less empty space around the paragraph */
+.intro{padding-block:clamp(2.5rem,5vw,4rem)}
+
+/* steps: top accent follows the card corners; dashed connector between cards */
+.steps .card::before{display:none}
+.steps .card{background-image:var(--grad);background-repeat:no-repeat;background-size:100% 4px;background-position:top left}
+@media (min-width:961px){
+  .steps .step{position:relative}
+  .steps .step:not(:last-child)::after{content:"";position:absolute;left:calc(100% + 1px);width:22px;top:calc(1.7rem + 21px);border-top:2px dashed rgba(255,255,255,.28)}
+}
+
+/* benefit cards: a little more definition on the lavender background */
+.bg-mist .cards .card{border-color:#ddd3ea;box-shadow:0 2px 8px rgba(32,55,87,.06)}
+
+/* softer button shadow on dark sections */
+.bg-dark .btn{box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.bg-dark .btn:hover{box-shadow:0 6px 18px rgba(0,0,0,.36)}
+
+/* FAQ: row hover tint and a clear open state */
+.faq-q{padding-inline:.75rem;margin-inline:-.75rem;width:calc(100% + 1.5rem);border-radius:10px;transition:background .15s,color .15s}
+.faq-q:hover{background:rgba(194,27,179,.06)}
+.faq-item.open .faq-q{color:var(--magenta)}
+.faq-answer p{padding-inline:.75rem;margin-inline:-.75rem}
+
+/* closing band: the hero photo again, with the car kept on the right and clear of the text */
+.band-bg img{object-position:72% 60%}
+@media (max-width:960px){
+  .band-bg img{object-position:68% 70%}
+  .band-bg::after{background:linear-gradient(180deg,rgba(20,38,64,.92) 0%,rgba(20,38,64,.78) 45%,rgba(20,38,64,.5) 100%)}
+}
+
+/* steps: keep all three side by side on tablets instead of leaving one card alone on a second row */
+@media (min-width:641px) and (max-width:960px){
+  .steps{grid-template-columns:repeat(3,1fr);gap:14px}
+  .steps .card{padding:1.3rem}
+}
