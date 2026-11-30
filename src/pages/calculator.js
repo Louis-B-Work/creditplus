@@ -63,7 +63,7 @@ ${pageHero({
           </select>
           <p class="fineprint">Choose the band that best matches your credit history. Not sure? Pick Fair.</p>
         </div>
-        ${seg('type', 'Type of finance', [['hp', 'HP (Hire Purchase)'], ['pcp', 'PCP']], d.type)}
+        ${seg('type', 'Type of finance', [['hp', 'HP<span class="seg-long"> (Hire Purchase)</span>'], ['pcp', 'PCP']], d.type)}
         <p class="calc-error" role="alert" hidden></p>
       </div>
 

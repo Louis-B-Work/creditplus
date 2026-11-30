@@ -658,3 +658,63 @@ h1,h2,h3,h4,.type-h1,.type-h2,.type-h3,.strip-text{font-weight:600}
   .steps{grid-template-columns:repeat(3,1fr);gap:14px}
   .steps .card{padding:1.3rem}
 }
+
+/* v5.1 mobile */
+/* header pill: v4.3 re-inflated it; keep a clear gap to the logo and menu on small phones */
+@media (max-width:520px){
+  .site-header .logo{flex:none}
+  .site-header .header-right{gap:10px}
+  .site-header .btn--pill-mobile{font-size:.85rem;padding:.5em .95em;gap:.4em}
+}
+@media (max-width:400px){
+  .site-header .btn--pill-mobile .arrow{display:none}
+}
+/* the calculator has its own sticky quote bar on phones, so the header pill steps aside there */
+@media (max-width:960px){
+  body:has(.calc-mini) .btn.btn--pill-mobile{display:none}
+}
+/* short HP / PCP labels on narrow phones (full label stays for screen readers) */
+@media (max-width:400px){
+  .seg-long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+
+@media (max-width:640px){
+  /* contact cards have no icon, so they stack instead of using the icon-card row layout */
+  .cards .contact-card{flex-direction:column;align-items:stretch;gap:.5rem}
+  .cards .contact-card .btn{align-self:flex-start}
+
+  /* tighter vertical rhythm */
+  .section-space{padding-block:2.5rem}
+  .intro{padding-block:2rem}
+  .intro-text{font-size:1.1rem}
+  .section-heading{margin-bottom:1.4rem}
+
+  /* steps become a compact timeline */
+  .steps{gap:0}
+  .bg-dark .steps .card{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-content:start;position:relative;background:none;background-image:none;border:0;border-radius:0;padding:0 0 1.5rem;box-shadow:none}
+  .steps .step-num{grid-row:1 / span 2;margin:0}
+  .steps .step .type-h3{margin:.55rem 0 .2rem;font-size:1.1rem}
+  .steps .step p{margin:0}
+  .steps .step:not(:last-child)::after{content:"";position:absolute;left:21px;top:48px;bottom:4px;width:2px;background:linear-gradient(180deg,rgba(194,27,179,.7),rgba(43,74,223,.7));border-radius:2px}
+  .bg-dark .center{margin-top:1rem}
+
+  /* ways to pay: shorter photos, tighter cards */
+  #ways-to-pay .product-photo{aspect-ratio:21/9}
+  .two-up .product-card:first-child .product-photo img{object-position:50% 52%}
+  .product-body{padding:1rem 1.1rem 1.2rem}
+  .note-line a{display:inline-block;padding:.5rem 0}
+
+  /* calculator teaser: photo as a short banner */
+  .split{gap:1.3rem}
+  .split-media{aspect-ratio:16/9}
+
+  /* FAQ and help panel */
+  .faq-q{padding-block:1rem;font-size:1.05rem}
+  .help-panel{padding:1.2rem}
+  .help-panel p{margin:.3rem 0}
+}
+
+/* phone hero: easier-to-read subcopy over the photo */
+@media (max-width:960px) and (orientation:portrait){
+  .hero--left .type-lead{line-height:1.5}
+}

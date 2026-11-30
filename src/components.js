@@ -102,7 +102,7 @@ export const pageHero = ({ title, copy, slot, alt, secondary, note = '', cta = t
   return slot
     ? `
 <section class="hero hero--bleed${align === 'left' ? ' hero--left' : ''}">
-  <div class="hero-bg">${photo(slot, alt, { eager: true, sizes: '100vw', wide })}</div>
+  <div class="hero-bg">${photo(slot, alt, { eager: true, sizes: align === 'left' ? '(max-width: 960px) 160vw, 100vw' : '100vw', wide })}</div>
   <div class="page-shell hero-inner">
     <h1 class="type-h1">${title}</h1>
     <p class="type-lead">${copy}</p>

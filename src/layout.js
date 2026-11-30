@@ -92,6 +92,11 @@ export function layout({ path, body, extraHead = '', scripts = '', robots = '' }
   const bleed = body.includes('hero--bleed');
   const meta = pages[path];
   const canonical = company.siteUrl + path;
+  // Start fetching the hero photo before the CSS is parsed (it is the largest paint on phones).
+  const heroImg = body.match(/<div class="hero-bg"><img [^>]*?srcset="([^"]+)" sizes="([^"]+)"/);
+  const heroPreload = heroImg
+    ? `<link rel="preload" as="image" imagesrcset="${heroImg[1]}" imagesizes="${heroImg[2]}" fetchpriority="high">`
+    : '';
   return `<!doctype html>
 <html lang="en-GB">
 <head>
@@ -111,6 +116,7 @@ ${robots}
 <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
 <link rel="preload" href="/assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/styles.css">
+${heroPreload}
 ${orgJsonLd()}
 ${extraHead}
 </head>
