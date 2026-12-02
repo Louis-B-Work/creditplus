@@ -71,46 +71,53 @@
         <p class="fineprint calc-note">For illustration purposes only. The rate and payment you may be offered will be based on your individual circumstances.</p>
         
 <div class="field" data-field="price">
-  <div class="field-top">
-    <label for="price">Vehicle price</label>
-    <span class="field-box"><span>&pound;</span><input id="price-num" type="number" inputmode="numeric" min="3000" max="50000" step="500" value="10000" aria-label="Vehicle price"></span>
+  <label class="field-label" for="price">Vehicle price</label>
+  <div class="money">
+    <button type="button" class="step" data-step="-500" aria-label="Decrease vehicle price by &pound;500">&minus;</button>
+    <span class="money-box"><span class="money-prefix" aria-hidden="true">&pound;</span><input id="price" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="10,000" aria-describedby="price-hint"></span>
+    <button type="button" class="step" data-step="500" aria-label="Increase vehicle price by &pound;500">+</button>
   </div>
-  <input id="price" type="range" min="3000" max="50000" step="500" value="10000">
-  <div class="field-range"><span>&pound;3,000</span><span>&pound;50,000</span></div>
+  <div class="chips" style="--n:5" role="group" aria-label="Quick picks for vehicle price">
+    <button type="button" class="chip" data-set="5000" aria-label="&pound;5,000" aria-pressed="false">&pound;5k</button><button type="button" class="chip" data-set="10000" aria-label="&pound;10,000" aria-pressed="false">&pound;10k</button><button type="button" class="chip" data-set="15000" aria-label="&pound;15,000" aria-pressed="false">&pound;15k</button><button type="button" class="chip" data-set="20000" aria-label="&pound;20,000" aria-pressed="false">&pound;20k</button><button type="button" class="chip" data-set="30000" aria-label="&pound;30,000" aria-pressed="false">&pound;30k</button>
+  </div>
+  <p class="fineprint field-hint" id="price-hint">Type your own figure, between &pound;3,000 and &pound;100,000.</p>
 </div>
         
 <div class="field" data-field="deposit">
-  <div class="field-top">
-    <label for="deposit">Deposit</label>
-    <span class="field-box"><span>&pound;</span><input id="deposit-num" type="number" inputmode="numeric" min="0" max="49000" step="100" value="0" aria-label="Deposit"></span>
+  <label class="field-label" for="deposit">Deposit</label>
+  <div class="money">
+    <button type="button" class="step" data-step="-500" aria-label="Decrease deposit by &pound;500">&minus;</button>
+    <span class="money-box"><span class="money-prefix" aria-hidden="true">&pound;</span><input id="deposit" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="0" aria-describedby="deposit-hint"></span>
+    <button type="button" class="step" data-step="500" aria-label="Increase deposit by &pound;500">+</button>
   </div>
-  <input id="deposit" type="range" min="0" max="49000" step="100" value="0">
-  <div class="field-range"><span>&pound;0</span><span>&pound;49,000</span></div>
+  <div class="chips" style="--n:4" role="group" aria-label="Quick picks for deposit">
+    <button type="button" class="chip" data-set="0" aria-pressed="false">None</button><button type="button" class="chip" data-pct="10" aria-pressed="false">10%</button><button type="button" class="chip" data-pct="20" aria-pressed="false">20%</button><button type="button" class="chip" data-pct="30" aria-pressed="false">30%</button>
+  </div>
+  <p class="fineprint field-hint" id="deposit-hint">No deposit.</p>
 </div>
         
 <div class="field">
   <p class="field-label" id="term-label">Finance term (months)</p>
-  <div class="seg seg--4" role="radiogroup" aria-labelledby="term-label" data-seg="term">
+  <div class="seg seg--4 " role="radiogroup" aria-labelledby="term-label" data-seg="term">
     <button type="button" role="radio" aria-checked="false" data-value="24">24</button><button type="button" role="radio" aria-checked="false" data-value="36">36</button><button type="button" role="radio" aria-checked="true" data-value="48">48</button><button type="button" role="radio" aria-checked="false" data-value="60">60</button>
   </div>
 </div>
-        <div class="field">
-          <label class="field-label" for="score">Your credit profile</label>
-          <select id="score">
-            <option value="excellent">Excellent</option>
-            <option value="good">Good</option>
-            <option value="fair">Fair</option>
-            <option value="poor">Poor</option>
-          </select>
-          <p class="fineprint">Choose the band that best matches your credit history. Not sure? Pick Fair.</p>
-        </div>
+        
+<div class="field">
+  <p class="field-label" id="score-label">Your credit profile</p>
+  <div class="seg seg--4 seg--score" role="radiogroup" aria-labelledby="score-label" data-seg="score">
+    <button type="button" role="radio" aria-checked="true" data-value="excellent">Excellent</button><button type="button" role="radio" aria-checked="false" data-value="good">Good</button><button type="button" role="radio" aria-checked="false" data-value="fair">Fair</button><button type="button" role="radio" aria-checked="false" data-value="poor">Poor</button>
+  </div>
+</div>
+        <p class="fineprint field-hint score-hint">Choose the band that best matches your credit history. Not sure? Pick Fair.</p>
         
 <div class="field">
   <p class="field-label" id="type-label">Type of finance</p>
-  <div class="seg seg--2" role="radiogroup" aria-labelledby="type-label" data-seg="type">
+  <div class="seg seg--2 " role="radiogroup" aria-labelledby="type-label" data-seg="type">
     <button type="button" role="radio" aria-checked="true" data-value="hp">HP<span class="seg-long"> (Hire Purchase)</span></button><button type="button" role="radio" aria-checked="false" data-value="pcp">PCP</button>
   </div>
 </div>
+        <p class="fineprint field-hint" id="type-note" aria-live="polite"></p>
         <p class="calc-error" role="alert" hidden></p>
       </div>
 

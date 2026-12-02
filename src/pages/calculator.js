@@ -16,20 +16,27 @@ const calcFaqs = [
   },
 ];
 
-const slider = (id, label, min, max, step, value, prefix = '') => `
+const fmt = (n) => Number(n).toLocaleString('en-GB');
+
+// A money field: type a value, nudge it with the - / + buttons, or tap a quick pick. No sliders.
+const money = ({ id, label, value, step, chips, hint }) => `
 <div class="field" data-field="${id}">
-  <div class="field-top">
-    <label for="${id}">${label}</label>
-    <span class="field-box">${prefix ? `<span>${prefix}</span>` : ''}<input id="${id}-num" type="number" inputmode="numeric" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label}"></span>
+  <label class="field-label" for="${id}">${label}</label>
+  <div class="money">
+    <button type="button" class="step" data-step="${-step}" aria-label="Decrease ${label.toLowerCase()} by &pound;${fmt(step)}">&minus;</button>
+    <span class="money-box"><span class="money-prefix" aria-hidden="true">&pound;</span><input id="${id}" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="${fmt(value)}" aria-describedby="${id}-hint"></span>
+    <button type="button" class="step" data-step="${step}" aria-label="Increase ${label.toLowerCase()} by &pound;${fmt(step)}">+</button>
   </div>
-  <input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}">
-  <div class="field-range"><span>${prefix}${min.toLocaleString('en-GB')}</span><span>${prefix}${max.toLocaleString('en-GB')}</span></div>
+  <div class="chips" style="--n:${chips.length}" role="group" aria-label="Quick picks for ${label.toLowerCase()}">
+    ${chips.map((c) => `<button type="button" class="chip" data-${c.pct !== undefined ? 'pct' : 'set'}="${c.pct !== undefined ? c.pct : c.value}"${c.full ? ` aria-label="${c.full}"` : ''} aria-pressed="false">${c.label}</button>`).join('')}
+  </div>
+  <p class="fineprint field-hint" id="${id}-hint">${hint}</p>
 </div>`;
 
-const seg = (name, label, items, active) => `
+const seg = (name, label, items, active, cls = '') => `
 <div class="field">
   <p class="field-label" id="${name}-label">${label}</p>
-  <div class="seg seg--${items.length}" role="radiogroup" aria-labelledby="${name}-label" data-seg="${name}">
+  <div class="seg seg--${items.length} ${cls}" role="radiogroup" aria-labelledby="${name}-label" data-seg="${name}">
     ${items.map(([v, t]) => `<button type="button" role="radio" aria-checked="${v === active}" data-value="${v}">${t}</button>`).join('')}
   </div>
 </div>`;
@@ -50,20 +57,27 @@ ${pageHero({
       </div>
       <div class="calc-inputs card">
         <p class="fineprint calc-note">For illustration purposes only. The rate and payment you may be offered will be based on your individual circumstances.</p>
-        ${slider('price', 'Vehicle price', 3000, 50000, 500, d.price, '&pound;')}
-        ${slider('deposit', 'Deposit', 0, 49000, 100, d.deposit, '&pound;')}
+        ${money({
+          id: 'price',
+          label: 'Vehicle price',
+          value: d.price,
+          step: 500,
+          chips: [5000, 10000, 15000, 20000, 30000].map((v) => ({ value: v, label: '&pound;' + v / 1000 + 'k', full: '&pound;' + fmt(v) })),
+          hint: 'Type your own figure, between &pound;3,000 and &pound;100,000.',
+        })}
+        ${money({
+          id: 'deposit',
+          label: 'Deposit',
+          value: d.deposit,
+          step: 500,
+          chips: [{ value: 0, label: 'None' }, { pct: 10, label: '10%' }, { pct: 20, label: '20%' }, { pct: 30, label: '30%' }],
+          hint: 'No deposit.',
+        })}
         ${seg('term', 'Finance term (months)', [[24, '24'], [36, '36'], [48, '48'], [60, '60']], d.term)}
-        <div class="field">
-          <label class="field-label" for="score">Your credit profile</label>
-          <select id="score">
-            <option value="excellent">Excellent</option>
-            <option value="good">Good</option>
-            <option value="fair">Fair</option>
-            <option value="poor">Poor</option>
-          </select>
-          <p class="fineprint">Choose the band that best matches your credit history. Not sure? Pick Fair.</p>
-        </div>
+        ${seg('score', 'Your credit profile', [['excellent', 'Excellent'], ['good', 'Good'], ['fair', 'Fair'], ['poor', 'Poor']], d.score, 'seg--score')}
+        <p class="fineprint field-hint score-hint">Choose the band that best matches your credit history. Not sure? Pick Fair.</p>
         ${seg('type', 'Type of finance', [['hp', 'HP<span class="seg-long"> (Hire Purchase)</span>'], ['pcp', 'PCP']], d.type)}
+        <p class="fineprint field-hint" id="type-note" aria-live="polite"></p>
         <p class="calc-error" role="alert" hidden></p>
       </div>
 
