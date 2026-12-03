@@ -19,16 +19,13 @@ const calcFaqs = [
 const fmt = (n) => Number(n).toLocaleString('en-GB');
 
 // A money field: type a value, nudge it with the - / + buttons, or tap a quick pick. No sliders.
-const money = ({ id, label, value, step, chips, hint }) => `
+const money = ({ id, label, value, step, hint }) => `
 <div class="field" data-field="${id}">
   <label class="field-label" for="${id}">${label}</label>
   <div class="money">
     <button type="button" class="step" data-step="${-step}" aria-label="Decrease ${label.toLowerCase()} by &pound;${fmt(step)}">&minus;</button>
     <span class="money-box"><span class="money-prefix" aria-hidden="true">&pound;</span><input id="${id}" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="${fmt(value)}" aria-describedby="${id}-hint"></span>
     <button type="button" class="step" data-step="${step}" aria-label="Increase ${label.toLowerCase()} by &pound;${fmt(step)}">+</button>
-  </div>
-  <div class="chips" style="--n:${chips.length}" role="group" aria-label="Quick picks for ${label.toLowerCase()}">
-    ${chips.map((c) => `<button type="button" class="chip" data-${c.pct !== undefined ? 'pct' : 'set'}="${c.pct !== undefined ? c.pct : c.value}"${c.full ? ` aria-label="${c.full}"` : ''} aria-pressed="false">${c.label}</button>`).join('')}
   </div>
   <p class="fineprint field-hint" id="${id}-hint">${hint}</p>
 </div>`;
@@ -56,22 +53,19 @@ ${pageHero({
         ${applyButton('btn--sm', 'calc-mini')}
       </div>
       <div class="calc-inputs card">
-        <p class="fineprint calc-note">For illustration purposes only. The rate and payment you may be offered will be based on your individual circumstances.</p>
         ${money({
           id: 'price',
           label: 'Vehicle price',
           value: d.price,
           step: 500,
-          chips: [5000, 10000, 15000, 20000, 30000].map((v) => ({ value: v, label: '&pound;' + v / 1000 + 'k', full: '&pound;' + fmt(v) })),
-          hint: 'Type your own figure, between &pound;3,000 and &pound;100,000.',
+          hint: 'From &pound;3,000 to &pound;100,000. Type an amount, or press and hold + or &minus; to change it quickly.',
         })}
         ${money({
           id: 'deposit',
           label: 'Deposit',
           value: d.deposit,
           step: 500,
-          chips: [{ value: 0, label: 'None' }, { pct: 10, label: '10%' }, { pct: 20, label: '20%' }, { pct: 30, label: '30%' }],
-          hint: 'No deposit.',
+          hint: '',
         })}
         ${seg('term', 'Finance term (months)', [[24, '24'], [36, '36'], [48, '48'], [60, '60']], d.term)}
         ${seg('score', 'Your credit profile', [['excellent', 'Excellent'], ['good', 'Good'], ['fair', 'Fair'], ['poor', 'Poor']], d.score, 'seg--score')}
@@ -89,17 +83,14 @@ ${pageHero({
           ${applyButton('btn--lg btn--block', 'result')}
           <h2 class="breakdown-title">Breakdown</h2>
           <dl class="result-list">
-            <div><dt>Vehicle price</dt><dd id="r-price">&pound;0</dd></div>
-            <div><dt>Deposit</dt><dd id="r-deposit">&pound;0</dd></div>
             <div><dt>Amount to finance</dt><dd id="r-credit">&pound;0</dd></div>
-            <div><dt>APR</dt><dd id="r-apr2">0%</dd></div>
             <div data-pcp-only hidden><dt>Optional final payment</dt><dd id="r-final">&pound;0</dd></div>
             <div data-hp-only><dt>Option-to-purchase fee</dt><dd>&pound;10</dd></div>
             <div><dt>Total cost of credit</dt><dd id="r-interest">&pound;0</dd></div>
             <div><dt>Total repayable</dt><dd id="r-total">&pound;0</dd></div>
           </dl>
           <p class="fineprint" data-pcp-only hidden>If you go over the agreed annual mileage on a PCP, you may need to pay excess mileage charges, which can vary between lenders.</p>
-          <p class="fineprint">Credit is subject to status. Creditplus is a credit broker, not a lender. [Representative example to be supplied]</p>
+          <p class="fineprint">For illustration purposes only. The rate and payment you may be offered will be based on your individual circumstances. Credit is subject to status. Creditplus is a credit broker, not a lender. [Representative example to be supplied]</p>
         </div>
       </div>
     </div>

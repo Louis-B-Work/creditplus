@@ -102,17 +102,6 @@ root.querySelectorAll('.step').forEach((btn) => {
   });
 });
 
-// Quick picks.
-root.querySelectorAll('.chip').forEach((chip) =>
-  chip.addEventListener('click', () => {
-    const field = chip.closest('[data-field]').dataset.field;
-    if (field === 'price') setPrice(parseInt(chip.dataset.set, 10));
-    else if (chip.dataset.pct !== undefined) setDeposit(Math.round((state.price * parseInt(chip.dataset.pct, 10)) / 100 / 100) * 100);
-    else setDeposit(parseInt(chip.dataset.set, 10));
-    render();
-  }),
-);
-
 // Button rows: term, credit profile, finance type.
 root.querySelectorAll('[data-seg]').forEach((group) =>
   group.addEventListener('click', (e) => {
@@ -132,14 +121,8 @@ function syncControls() {
   root.querySelectorAll('[data-field="price"] .step').forEach((b) => set(b, (parseInt(b.dataset.step, 10) < 0 && state.price <= PRICE_MIN) || (parseInt(b.dataset.step, 10) > 0 && state.price >= PRICE_MAX)));
   root.querySelectorAll('[data-field="deposit"] .step').forEach((b) => set(b, (parseInt(b.dataset.step, 10) < 0 && state.deposit <= 0) || (parseInt(b.dataset.step, 10) > 0 && state.deposit >= max)));
 
-  root.querySelectorAll('[data-field="price"] .chip').forEach((c) => c.setAttribute('aria-pressed', String(state.price === parseInt(c.dataset.set, 10))));
-  root.querySelectorAll('[data-field="deposit"] .chip').forEach((c) => {
-    const target = c.dataset.pct !== undefined ? Math.min(Math.round((state.price * parseInt(c.dataset.pct, 10)) / 100 / 100) * 100, max) : parseInt(c.dataset.set, 10);
-    c.setAttribute('aria-pressed', String(state.deposit === target));
-  });
-
   $('deposit-hint').textContent =
-    state.deposit === 0 ? 'No deposit.' : `${Math.round((state.deposit / state.price) * 100)}% of the vehicle price. Up to ${gbp(max, 0)} for this price.`;
+    state.deposit === 0 ? '' : `${Math.round((state.deposit / state.price) * 100)}% of the price. You can put down up to ${gbp(max, 0)}.`;
   $('type-note').textContent = TYPE_NOTES[state.type];
 }
 
@@ -185,9 +168,6 @@ function render() {
   $('r-apr').textContent = apr;
   $('mini-term').textContent = state.term;
   $('mini-apr').textContent = apr;
-  $('r-apr2').textContent = apr + '%';
-  $('r-price').textContent = gbp(state.price);
-  $('r-deposit').textContent = gbp(state.deposit);
   $('r-credit').textContent = gbp(r.amountToFinance);
   $('r-final').textContent = gbp(r.finalPayment);
   $('r-interest').textContent = gbp(r.costOfCredit);
@@ -198,6 +178,13 @@ function render() {
   // Hand the figures over to the apply form.
   const href = `${APPLY}?amount=${state.price}&deposit=${state.deposit}&term=${state.term}&type=${state.type}`;
   document.querySelectorAll('#calc-result [data-apply], .calc-mini [data-apply]').forEach((a) => a.setAttribute('href', href));
+}
+
+// The sticky summary bar only shows while you are adjusting inputs; once the result card is in view it would repeat it.
+const mini = root.querySelector('.calc-mini');
+const resultCard = root.querySelector('.result-card');
+if (mini && resultCard && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => mini.classList.toggle('is-hidden', entry.isIntersecting), { threshold: 0.2 }).observe(resultCard);
 }
 
 render();
