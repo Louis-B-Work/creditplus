@@ -717,10 +717,10 @@ h1,h2,h3,h4,.type-h1,.type-h2,.type-h3,.strip-text{font-weight:600}
 .calc-inputs .field{margin-bottom:1.7rem}
 .calc-inputs .field-label{font-size:1.05rem;margin-bottom:.6rem}
 .money{display:flex;align-items:stretch;gap:10px}
-.step{flex:none;width:56px;min-height:56px;display:grid;place-items:center;padding:0;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--navy);font:inherit;font-size:1.7rem;font-weight:700;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:background .12s,transform .12s,border-color .12s}
-.step:hover:not(:disabled){border-color:var(--magenta);color:var(--magenta)}
-.step:active:not(:disabled){background:var(--mist);transform:scale(.96)}
-.step:disabled{opacity:.35;cursor:default}
+.money .step{flex:none;width:56px;min-height:56px;display:grid;place-items:center;padding:0;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--navy);font:inherit;font-size:1.7rem;font-weight:700;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:background .12s,transform .12s,border-color .12s}
+.money .step:hover:not(:disabled){border-color:var(--magenta);color:var(--magenta)}
+.money .step:active:not(:disabled){background:var(--mist);transform:scale(.96)}
+.money .step:disabled{opacity:.35;cursor:default}
 .money-box{flex:1;min-width:0;display:flex;align-items:center;gap:.25em;padding:0 1rem;border:2px solid var(--line);border-radius:14px;background:#fff;transition:border-color .12s,box-shadow .12s}
 .money-box:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px rgba(43,74,223,.14)}
 .money-box.is-invalid{border-color:#b3261e;box-shadow:0 0 0 4px rgba(179,38,30,.12)}
@@ -737,7 +737,7 @@ h1,h2,h3,h4,.type-h1,.type-h2,.type-h3,.strip-text{font-weight:600}
   .seg--score button{min-height:46px}
 }
 @media (max-width:359px){
-  .step{width:48px}
+  .money .step{width:48px}
   .money-box{padding:0 .75rem}
   .money-box input{font-size:1.4rem}
 }
@@ -754,13 +754,13 @@ h1,h2,h3,h4,.type-h1,.type-h2,.type-h3,.strip-text{font-weight:600}
 }
 @media (max-width:640px){
   .calc-inputs{padding:1.3rem 1.1rem}
-  .step{width:60px;min-height:60px;font-size:1.9rem}
+  .money .step{width:60px;min-height:60px;font-size:1.9rem}
   .money-box input{height:56px}
   .calc-inputs .seg button{min-height:52px;font-size:1.02rem}
   .seg--score button{min-height:52px}
 }
 @media (max-width:359px){
-  .step{width:52px;min-height:56px}
+  .money .step{width:52px;min-height:56px}
 }
 @media (max-width:640px){
   .calc-result .btn--lg{min-height:54px;font-size:1rem}
